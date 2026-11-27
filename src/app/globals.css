@@ -248,3 +248,75 @@
 .live-dot {
   animation: pulse-dot 2s ease-in-out infinite;
 }
+
+/* ------------------------------------------------------------------ */
+/* Hero photo lens (see PhotoLens.tsx)                                 */
+/* ------------------------------------------------------------------ */
+
+/* Registered so the lens can grow and shrink smoothly, while --lens-x / --lens-y
+   stay unregistered and therefore update instantly with the cursor. */
+@property --lens-k {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.lens {
+  --lens-x: 50%;
+  --lens-y: 40%;
+  --lens-k: 0;
+  --lens-r: 90px; /* 180px diameter */
+  cursor: crosshair;
+  transition: --lens-k 160ms var(--ease-snap);
+}
+.lens[data-active="true"] {
+  --lens-k: 1;
+}
+
+.lens-color {
+  clip-path: circle(calc(var(--lens-k) * var(--lens-r)) at var(--lens-x) var(--lens-y));
+  /* Own layer: each move repaints only this image, never the page. */
+  transform: translateZ(0);
+}
+
+.lens-ring {
+  width: calc(var(--lens-r) * 2);
+  height: calc(var(--lens-r) * 2);
+  border: 1px solid rgb(243 244 246 / 0.55);
+  border-radius: 50%; /* a lens is a circle; UI containers stay square */
+  transform: translate3d(calc(var(--lens-x) - var(--lens-r)), calc(var(--lens-y) - var(--lens-r)), 0) scale(var(--lens-k));
+  opacity: var(--lens-k);
+  will-change: transform;
+}
+.lens-ring::before,
+.lens-ring::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--color-cyan);
+}
+.lens-ring::before {
+  width: 9px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+.lens-ring::after {
+  width: 1px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+}
+
+.lens .lens-live,
+.lens[data-active="true"] .lens-idle {
+  display: none;
+}
+.lens[data-active="true"] .lens-live {
+  display: inline;
+}
+
+@media (hover: none) {
+  .lens {
+    cursor: default;
+  }
+}
