@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #090a0d;
+  --color-surface: #111318;
+  --color-surface-2: #161920;
+  --color-line: #1f232d;
+  --color-line-strong: #2c3240;
+  --color-ink: #f3f4f6;
+  --color-slate: #8b92a0;
+  --color-dim: #7a8190; /* quietest text tone that still clears WCAG AA */
+  --color-cyan: #00e5ff;
+  --color-ok: #3ddc84;
+  --color-warn: #f5c451;
+
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry: nothing rounder than 2px exists in this design system. */
+  --radius-*: initial;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+
+  --breakpoint-wide: 90rem; /* 1440px: full header badge fits */
+}
+
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    color: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-obsidian);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  }
+}
+
+@layer components {
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 44px;
+    padding: 0 1.1rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: transparent;
+    transition:
+      background-color 140ms var(--ease-snap),
+      border-color 140ms var(--ease-snap),
+      color 140ms var(--ease-snap);
+  }
+  .btn:hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+  .btn-primary {
+    background: var(--color-cyan);
+    border-color: var(--color-cyan);
+    color: var(--color-obsidian);
+  }
+  .btn-primary:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-obsidian);
+  }
+  .btn-sm {
+    height: 32px;
+    padding: 0 0.75rem;
+    font-size: 11px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 0.5rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 1px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-slate);
+    white-space: nowrap;
+  }
+
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition:
+      background-size 160ms var(--ease-snap),
+      color 140ms var(--ease-snap);
+  }
+  .link-u:hover {
+    background-size: 100% 1px;
+    color: var(--color-cyan);
+  }
+
+  /* Panels that share hairlines: parent paints the line color, children paint surface. */
+  .hairline-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--color-line);
+  }
+  .hairline-grid > * {
+    min-width: 0;
+    background: var(--color-obsidian);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0;
+    background: var(--color-obsidian);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding: 0.7rem 0.8rem;
+    transition: border-color 140ms var(--ease-snap);
+  }
+  .field::placeholder {
+    color: var(--color-dim);
+  }
+  .field:hover {
+    border-color: #3a4152;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-cyan);
+  }
+
+  /* Expandable region without measuring heights in JS. (Not ".collapse": Tailwind owns that name.) */
+  .expand {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 180ms var(--ease-snap);
+  }
+  .expand[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .expand > div {
+    overflow: hidden;
+  }
+
+  /* Viewfinder corner marks for the photo frame. */
+  .viewfinder::before,
+  .viewfinder::after,
+  .viewfinder > .vf-b::before,
+  .viewfinder > .vf-b::after {
+    content: "+";
+    position: absolute;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1;
+    color: var(--color-ink);
+    pointer-events: none;
+  }
+  .viewfinder::before {
+    top: 10px;
+    left: 12px;
+  }
+  .viewfinder::after {
+    top: 10px;
+    right: 12px;
+  }
+  .viewfinder > .vf-b::before {
+    bottom: 10px;
+    left: 12px;
+  }
+  .viewfinder > .vf-b::after {
+    bottom: 10px;
+    right: 12px;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
