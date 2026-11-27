@@ -1,6 +1,5 @@
 import { profile } from "@/data/portfolio";
 import { getTelemetry, type ContributionDay } from "@/lib/github";
-import { SHELL } from "@/lib/cx";
 
 const SHADES = ["#15181E", "#2C3240", "#555D6E", "#9AA1AE", "#F3F4F6"];
 
@@ -55,8 +54,7 @@ export async function Telemetry() {
   const user = profile.githubUsername;
 
   return (
-    <section aria-label="GitHub telemetry" className="border-b border-line">
-      <div className={`${SHELL} hairline-grid grid-cols-1 lg:grid-cols-12`}>
+    <div role="region" aria-label="GitHub telemetry" className="hairline-grid grid-cols-1 border-t border-line lg:grid-cols-12">
         <div className="px-4 py-5 sm:px-6 lg:col-span-3">
           <p className="font-mono text-[11px] tracking-[0.08em] text-slate">
             <span className="text-cyan">GET</span> api.github.com
@@ -116,7 +114,6 @@ export async function Telemetry() {
             </p>
           </div>
         )}
-      </div>
-    </section>
+    </div>
   );
 }

@@ -1,8 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { Systems } from "@/components/Systems";
-import { Telemetry } from "@/components/Telemetry";
 import { Research } from "@/components/Research";
-import { About } from "@/components/About";
+import { Credentials } from "@/components/Credentials";
 import { Contact } from "@/components/Contact";
 
 // Statically generated; GitHub telemetry is refreshed at most once an hour.
@@ -13,9 +12,8 @@ export default function Home() {
     <>
       <Hero />
       <Systems />
-      <Telemetry />
       <Research />
-      <About />
+      <Credentials />
       <Contact />
     </>
   );

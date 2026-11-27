@@ -44,7 +44,13 @@ function highlight(json: string) {
   return out;
 }
 
-export function ApiPlayground() {
+type Props = {
+  /** Shorter response pane, for docking under another element. */
+  compact?: boolean;
+  className?: string;
+};
+
+export function ApiPlayground({ compact = false, className }: Props) {
   const [route, setRoute] = useState<RouteKey>("status");
   const [pending, setPending] = useState(false);
   const [count, setCount] = useState(1);
@@ -63,7 +69,7 @@ export function ApiPlayground() {
   const body = JSON.stringify(apiRoutes[route].body, null, 2);
 
   return (
-    <div className="flex h-full min-w-0 flex-col border border-line-strong bg-surface">
+    <div className={cx("flex h-full min-w-0 flex-col border border-line-strong bg-surface", className)}>
       <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
         <span className="font-mono text-[11px] tracking-[0.06em] text-slate">PING_ME // MINI-API</span>
         <span className="font-mono text-[10.5px] text-dim">MOCK, RUNS IN BROWSER</span>
@@ -91,7 +97,12 @@ export function ApiPlayground() {
       </div>
 
       <div className="relative min-h-0 flex-1" aria-live="polite" aria-busy={pending}>
-        <pre className="h-[300px] overflow-auto px-4 py-3 font-mono text-[12px] leading-[1.6] text-ink sm:h-[320px]">
+        <pre
+          className={cx(
+            "overflow-auto px-4 py-3 font-mono leading-[1.6] text-ink",
+            compact ? "h-[260px] text-[11.5px] lg:h-[232px]" : "h-[300px] text-[12px] sm:h-[320px]",
+          )}
+        >
           {pending ? (
             <span className="text-slate">
               awaiting response<span className="caret">_</span>

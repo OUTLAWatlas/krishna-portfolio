@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { isPlaceholder, profile } from "@/data/portfolio";
 import { SHELL } from "@/lib/cx";
 import { ContactForm } from "./ContactForm";
@@ -66,6 +67,15 @@ export function Contact() {
                 <dd className="font-mono text-[13px] text-ink">IST (UTC+05:30)</dd>
               </div>
             </dl>
+
+            <nav aria-label="Legal" className="mt-auto flex flex-wrap gap-2 pt-8">
+              <Link href="/privacy-policy" className="btn btn-sm">
+                [PRIVACY_POLICY]
+              </Link>
+              <Link href="/terms" className="btn btn-sm">
+                [TERMS]
+              </Link>
+            </nav>
           </div>
 
           <div id="inquiry" className="scroll-mt-20 px-4 py-8 sm:px-6 lg:col-span-7">

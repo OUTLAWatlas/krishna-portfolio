@@ -3,7 +3,9 @@ import { SHELL } from "@/lib/cx";
 import { FlowDiagram } from "./FlowDiagram";
 import { ProjectCard } from "./ProjectCard";
 import { SectionHeader } from "./SectionHeader";
+import { Telemetry } from "./Telemetry";
 
+/** [01] SYSTEMS: the 2x2 project grid, followed directly by the live GitHub telemetry strip. */
 export function Systems() {
   return (
     <section id="systems" aria-labelledby="systems-title" className="scroll-mt-14 border-b border-line">
@@ -20,6 +22,7 @@ export function Systems() {
             <ProjectCard key={p.slug} project={p} flow={<FlowDiagram nodes={p.flow} id={`flow-${p.slug}`} />} />
           ))}
         </div>
+        <Telemetry />
       </div>
     </section>
   );

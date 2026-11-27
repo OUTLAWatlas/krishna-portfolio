@@ -58,8 +58,8 @@ OpenGraph and the sitemap already point at `https://krishnapatil.dev` (`profile.
 ```
 src/
   app/            layout, home, privacy-policy, terms, OG image, sitemap, robots, 404
-  components/     Header, CommandPalette (Cmd/Ctrl+K), Hero, ApiPlayground, Systems, ProjectCard,
-                  FlowDiagram, Telemetry, Research, About, Contact, ContactForm, CopyButton, LegalPage
+  components/     Header, CommandPalette (Cmd/Ctrl+K), Hero, PhotoFrame, ApiPlayground, Systems, ProjectCard,
+                  FlowDiagram, Telemetry, Research, Credentials, Contact, ContactForm, CopyButton, LegalPage
   data/portfolio.ts   all content + types
   lib/github.ts       server-only GitHub fetcher
 public/favicon.svg

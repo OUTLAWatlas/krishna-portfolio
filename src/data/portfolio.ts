@@ -148,15 +148,23 @@ export const profile: Profile = {
 export const nav: NavItem[] = [
   { index: "01", label: "SYSTEMS", href: "/#systems" },
   { index: "02", label: "RESEARCH & IP", href: "/#research" },
-  { index: "03", label: "ABOUT & CERT", href: "/#about" },
+  { index: "03", label: "STACK & CERT", href: "/#stack" },
   { index: "04", label: "CONTACT", href: "/#contact" },
 ];
 
 export const hero = {
+  name: "Krishna Patil",
   headline: "Backend Systems, Telemetry Pipelines, and Applied AI.",
-  subheadline: [
-    "Architecting high-throughput backends, predictive digital twins, and operating system internals.",
+  /** Three sentences, shown verbatim above the fold. */
+  bio: [
+    "Computer Engineering undergraduate at VIT Pune focused on high-throughput backends, predictive digital twins, operating system internals, and cloud infrastructure.",
     "12x national hackathon finalist with 3 IEEE research papers and 2 patents (1 processed, 1 filed).",
+    "Outside of engineering: Sahyadri mountain treks, long-distance motorcycling across Maharashtra, and Lightroom landscape photography.",
+  ],
+  meta: [
+    { k: "LOC", v: "PUNE / MUMBAI, IN" },
+    { k: "EDU", v: "B.TECH COMP. ENG, VIT PUNE" },
+    { k: "STATUS", v: "OPEN TO BACKEND / SYSTEMS INTERNSHIPS & FREELANCE" },
   ],
 };
 
@@ -296,18 +304,6 @@ export const hackathons: Hackathon[] = [
   { event: "Cavista Hackathon", host: "" },
   { event: "Techfiesta 2026", host: "" },
 ];
-
-export const about = {
-  profile: [
-    "Second-year Computer Engineering undergraduate at VIT Pune. I work on backend architecture, distributed systems, DevOps and cloud infrastructure, and low-level systems programming.",
-    "I care about the parts of a system nobody sees: queue depth, cache hit rates, index layout, failure modes, and what happens at 3 a.m. when a sensor starts sending garbage.",
-  ],
-  offline: [
-    { label: "TREKS", value: "Sahyadri ranges" },
-    { label: "RIDES", value: "Long-distance motorcycling across Maharashtra" },
-    { label: "PHOTO", value: "Landscape photography, edited in Lightroom" },
-  ],
-};
 
 export const certification: Certification = {
   title: "AWS Cloud Technology Consultant Professional Certificate",

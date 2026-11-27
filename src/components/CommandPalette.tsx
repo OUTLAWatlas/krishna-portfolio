@@ -49,7 +49,7 @@ export function CommandPalette() {
 
   const commands = useMemo<Command[]>(() => {
     const list: Command[] = [
-      { id: "top", group: "JUMP", label: "Top of page", hint: "[00]", run: () => go("/#main") },
+      { id: "top", group: "JUMP", label: "Identity & bio", hint: "[00]", run: () => go("/#main") },
       ...nav.map<Command>((n) => ({
         id: `nav-${n.index}`,
         group: "JUMP",
