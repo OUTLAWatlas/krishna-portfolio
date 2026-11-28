@@ -341,11 +341,11 @@
 
 html[data-theme="light"] .lens-base,
 html[data-theme="light"] .lens-color {
-  mix-blend-mode: multiply;
+  mix-blend-mode: darken;
 }
 
 html[data-theme="light"] .lens-base {
-  filter: sepia(0.1) saturate(0.8) contrast(1.04);
+  filter: none;
 }
 
 .photo-caption-gradient {

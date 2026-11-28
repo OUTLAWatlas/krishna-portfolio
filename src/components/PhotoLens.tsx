@@ -13,7 +13,8 @@ type Props = {
 };
 
 /**
- * Monochrome photo with a cursor-tracking color lens.
+ * The portrait is naturally colored in light mode and monochrome with a
+ * cursor-tracking color lens in dark mode.
  *
  * Cursor coordinates are written straight to CSS custom properties inside a
  * requestAnimationFrame callback: no React state, no re-renders, no layout reads
