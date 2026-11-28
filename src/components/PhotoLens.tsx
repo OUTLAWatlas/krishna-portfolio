@@ -63,7 +63,7 @@ export function PhotoLens({ src, alt, sizes, priority = false, className }: Prop
     <figure
       ref={rootRef}
       data-active="false"
-      className={cx("viewfinder lens relative w-full overflow-hidden border border-line-strong bg-surface", className)}
+      className={cx("viewfinder lens relative w-full overflow-hidden border border-line-strong bg-obsidian", className)}
       onPointerEnter={(e) => {
         if (e.pointerType === "touch") return;
         track(e);
@@ -92,7 +92,7 @@ export function PhotoLens({ src, alt, sizes, priority = false, className }: Prop
         sizes={sizes}
         priority={priority}
         draggable={false}
-        className="pointer-events-none select-none object-contain scale-[0.92] grayscale contrast-125"
+        className="lens-base pointer-events-none select-none object-contain scale-[0.92]"
       />
 
       {/* Color layer: same image and srcset (one download), revealed only inside the lens */}
@@ -110,7 +110,7 @@ export function PhotoLens({ src, alt, sizes, priority = false, className }: Prop
       {/* Lens outline: transform-only, composited */}
       <span className="lens-ring pointer-events-none absolute left-0 top-0 z-[1]" aria-hidden="true" />
 
-      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] flex justify-between bg-gradient-to-t from-obsidian/90 to-transparent px-4 pb-3 pt-10 font-mono text-[10px] tracking-[0.08em] text-slate">
+      <figcaption className="photo-caption-gradient pointer-events-none absolute inset-x-0 bottom-0 z-[1] flex justify-between px-4 pb-3 pt-10 font-mono text-[10px] tracking-[0.08em] text-slate">
         <span className="pl-5">K.PATIL</span>
         {/* Swapped by CSS on [data-active]: changes only when the lens opens or closes. */}
         <span className="pr-5" aria-hidden="true">
