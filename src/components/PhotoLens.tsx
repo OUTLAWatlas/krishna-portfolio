@@ -63,7 +63,7 @@ export function PhotoLens({ src, alt, sizes, priority = false, className }: Prop
     <figure
       ref={rootRef}
       data-active="false"
-      className={cx("viewfinder lens relative w-full overflow-hidden border border-line-strong bg-white", className)}
+      className={cx("viewfinder lens relative w-full overflow-hidden border border-line-strong bg-surface", className)}
       onPointerEnter={(e) => {
         if (e.pointerType === "touch") return;
         track(e);

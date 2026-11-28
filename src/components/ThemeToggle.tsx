@@ -111,7 +111,7 @@ export function ThemeToggle() {
             top: reveal.y,
             width: reveal.diameter,
             height: reveal.diameter,
-            backgroundColor: reveal.theme === "light" ? "#ffffff" : "#090a0d",
+            backgroundColor: reveal.theme === "light" ? "var(--theme-light-background)" : "var(--theme-dark-background)",
           }}
           onAnimationEnd={() => {
             document.documentElement.dataset.theme = reveal.theme;

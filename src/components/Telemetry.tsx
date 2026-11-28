@@ -1,7 +1,13 @@
 import { profile } from "@/data/portfolio";
 import { getTelemetry, type ContributionDay } from "@/lib/github";
 
-const SHADES = ["#15181E", "#2C3240", "#555D6E", "#9AA1AE", "#F3F4F6"];
+const SHADES = [
+  "var(--color-telemetry-0)",
+  "var(--color-telemetry-1)",
+  "var(--color-telemetry-2)",
+  "var(--color-telemetry-3)",
+  "var(--color-telemetry-4)",
+];
 
 function level(count: number, max: number) {
   if (count === 0 || max === 0) return 0;

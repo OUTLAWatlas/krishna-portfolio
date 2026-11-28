@@ -27,6 +27,14 @@
 
 @layer base {
   html {
+    --theme-dark-background: #090a0d;
+    --theme-light-background: #f4f3ef;
+    --color-line-hover: #3a4152;
+    --color-telemetry-0: #15181e;
+    --color-telemetry-1: #2c3240;
+    --color-telemetry-2: #555d6e;
+    --color-telemetry-3: #9aa1ae;
+    --color-telemetry-4: #f3f4f6;
     background: var(--color-obsidian);
     color: var(--color-ink);
     color-scheme: dark;
@@ -46,17 +54,23 @@
   }
 
   html[data-theme="light"] {
-    --color-obsidian: #ffffff;
-    --color-surface: #f7f8fa;
-    --color-surface-2: #edf0f4;
-    --color-line: #e2e5e9;
-    --color-line-strong: #c7cdd5;
-    --color-ink: #171a20;
-    --color-slate: #535d6b;
-    --color-dim: #687384;
-    --color-cyan: #007f9e;
+    --color-obsidian: var(--theme-light-background);
+    --color-surface: #faf9f6;
+    --color-surface-2: #eeece7;
+    --color-line: #e1ded6;
+    --color-line-strong: #c8c3b9;
+    --color-ink: #24231f;
+    --color-slate: #5b584f;
+    --color-dim: #706c63;
+    --color-cyan: #c2410c;
     --color-ok: #26734d;
     --color-warn: #9c6414;
+    --color-line-hover: #a9a398;
+    --color-telemetry-0: #eeece7;
+    --color-telemetry-1: #fed7aa;
+    --color-telemetry-2: #fdba74;
+    --color-telemetry-3: #fb923c;
+    --color-telemetry-4: #c2410c;
     color-scheme: light;
   }
 
@@ -189,7 +203,7 @@
     color: var(--color-dim);
   }
   .field:hover {
-    border-color: #3a4152;
+    border-color: var(--color-line-hover);
   }
   .field:focus {
     outline: none;
@@ -324,7 +338,7 @@
 .lens-ring {
   width: calc(var(--lens-r) * 2);
   height: calc(var(--lens-r) * 2);
-  border: 1px solid rgb(243 244 246 / 0.55);
+  border: 1px solid var(--color-ink);
   border-radius: 50%; /* a lens is a circle; UI containers stay square */
   transform: translate3d(calc(var(--lens-x) - var(--lens-r)), calc(var(--lens-y) - var(--lens-r)), 0) scale(var(--lens-k));
   opacity: var(--lens-k);

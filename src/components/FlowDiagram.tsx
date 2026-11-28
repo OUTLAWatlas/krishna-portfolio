@@ -1,11 +1,11 @@
 import type { FlowNode } from "@/data/portfolio";
 
 const C = {
-  line: "#2C3240",
-  ink: "#F3F4F6",
-  slate: "#8B92A0",
-  cyan: "#00E5FF",
-  surface: "#111318",
+  line: "var(--color-line-strong)",
+  ink: "var(--color-ink)",
+  slate: "var(--color-slate)",
+  cyan: "var(--color-cyan)",
+  surface: "var(--color-surface)",
 };
 
 function Horizontal({ nodes, id }: { nodes: FlowNode[]; id: string }) {
