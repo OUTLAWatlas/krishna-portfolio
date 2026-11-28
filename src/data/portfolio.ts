@@ -177,7 +177,7 @@ export const projects: Project[] = [
     summary:
       "High-throughput backend and indexing engine built for persistent urban memory mapping and low-latency geospatial data retrieval.",
     stack: ["Go", "TypeScript", "PostgreSQL", "Redis"],
-    links: [{ kind: "source", label: "VIEW SOURCE", href: gh("UrbanMemory") }],
+    links: [{ kind: "source", label: "VIEW SOURCE", href: gh("Urban-Memory") }],
     flow: [
       { label: "TS CLIENT", detail: "geo queries" },
       { label: "GO API", detail: "ingest + index" },
@@ -193,7 +193,7 @@ export const projects: Project[] = [
     summary:
       "Real-time health and usage monitoring platform ingesting CAN bus and MQTT hardware telemetry into a predictive machine learning pipeline.",
     stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Docker", "PyTorch", "CAN/MQTT"],
-    links: [{ kind: "source", label: "VIEW SOURCE", href: gh("AerotwinHUMS") }],
+    links: [{ kind: "source", label: "VIEW SOURCE", href: gh("Aerotwin-HUMS") }],
     flow: [
       { label: "SENSORS", detail: "CAN / MQTT" },
       { label: "FASTAPI", detail: "ingest + validate" },
