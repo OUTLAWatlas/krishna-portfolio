@@ -111,10 +111,10 @@ export interface NavItem {
 /* ------------------------------------------------------------------ */
 
 const GITHUB_USERNAME = "OUTLAWatlas";
-const EMAIL = "patil.krishna5410@example.com";
+const EMAIL = "patil.krishna5410@gmail.com";
 const LINKEDIN_URL = "www.linkedin.com/in/krishna-patil-121394337G";
 const SHREE_LIVE_URL = "https://REPLACE-SHREE-CONSULTANCY-DOMAIN.example";
-const AWS_VERIFY_URL = "hhttps://www.coursera.org/account/accomplishments/specialization/0MMFS8RMKVKH";
+const AWS_VERIFY_URL = "https://www.coursera.org/account/accomplishments/specialization/0MMFS8RMKVKH";
 
 export const isPlaceholder = (value: string): boolean => value.includes("REPLACE");
 
@@ -172,7 +172,7 @@ export const projects: Project[] = [
   {
     index: "01",
     slug: "urbanmemory",
-    name: "UrbanMemory",
+    name: "Urban-Memory",
     category: "Spatial & Urban Data Engine",
     summary:
       "High-throughput backend and indexing engine built for persistent urban memory mapping and low-latency geospatial data retrieval.",
@@ -188,7 +188,7 @@ export const projects: Project[] = [
   {
     index: "02",
     slug: "aerotwinhums",
-    name: "AerotwinHUMS",
+    name: "Aerotwin-HUMS",
     category: "Digital Twin & Predictive Telemetry",
     summary:
       "Real-time health and usage monitoring platform ingesting CAN bus and MQTT hardware telemetry into a predictive machine learning pipeline.",
