@@ -1,7 +1,7 @@
 # krishnapatil.dev
 
 Personal engineering portfolio. Next.js 16 (App Router), TypeScript, Tailwind CSS 4.
-Every route (`/`, `/privacy-policy`, `/terms`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image`) is statically generated.
+Every route is exported as static files into `out/`; Cloudflare serves them without a Next.js server.
 
 ```bash
 npm install
@@ -34,8 +34,8 @@ Static files to add in `public/`:
 
 ## GitHub telemetry
 
-`src/lib/github.ts` fetches real public data on the server at build time and revalidates hourly (ISR).
-Visitors' browsers never call GitHub.
+`src/lib/github.ts` fetches public GitHub data during the static build. The generated telemetry is
+updated on the next deployment; visitors' browsers never call GitHub.
 
 - With `GITHUB_TOKEN` set (a fine-grained token with no extra scopes is enough), the strip shows the
   full 12-month contribution calendar via GraphQL.
@@ -48,10 +48,27 @@ Visitors' browsers never call GitHub.
 The inquiry form posts to [FormSubmit](https://formsubmit.co) (`/ajax/<EMAIL>`), so no backend is needed.
 The first submission triggers a one-time activation email to `EMAIL`; click it once and submissions flow normally.
 
-## Deploying to krishnapatil.dev
+## Cloudflare Workers deployment
 
-Any Next.js host works (Vercel, Netlify, Cloudflare via OpenNext, or `next start` behind Nginx). Canonical URLs,
-OpenGraph and the sitemap already point at `https://krishnapatil.dev` (`profile.siteUrl`); bind DNS and they resolve.
+The site is exported as static files and deployed as a Cloudflare Worker with Static Assets.
+Connect the GitHub repository to **Workers Builds** in the Cloudflare dashboard to deploy
+automatically whenever `main` receives a commit.
+
+One-time setup:
+
+1. In **Workers & Pages**, create an application from the GitHub repository and select `main` as
+   the production branch.
+2. Set the build command to `npm run cf:build` and the deploy command to `npx wrangler deploy`.
+   The repository pins Node.js 22 in `.nvmrc`.
+3. After the first deploy, attach `krishnapatil.dev` under the Worker’s **Settings → Domains &
+   Routes**. The generated `workers.dev` address is available before then.
+
+After setup, Cloudflare builds and deploys every commit pushed to `main`; no GitHub Actions secrets
+or per-commit deploy steps are needed. You can also deploy locally with `npm run cf:deploy` or
+preview with `npm run cf:preview`.
+
+The static export is configured in `next.config.ts`, and `wrangler.jsonc` publishes `out/` as static
+assets. Security and cache headers are defined in `public/_headers`.
 
 ## Structure
 

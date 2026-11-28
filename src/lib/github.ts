@@ -19,7 +19,6 @@ export interface Telemetry {
 
 export type TelemetryResult = { ok: true; data: Telemetry } | { ok: false; reason: string };
 
-const REVALIDATE = 3600;
 // Optional override (e.g. GitHub Enterprise or a local mock); defaults to the public API.
 const API = process.env.GITHUB_API_URL ?? "https://api.github.com";
 
@@ -56,7 +55,6 @@ async function fromGraphQL(username: string): Promise<ContributionDay[] | null> 
     method: "POST",
     headers: { ...headers(), "Content-Type": "application/json" },
     body: JSON.stringify({ query, variables: { login: username } }),
-    next: { revalidate: REVALIDATE },
   });
   if (!res.ok) return null;
   const json = (await res.json()) as {
@@ -74,7 +72,6 @@ async function fromEvents(username: string): Promise<ContributionDay[] | null> {
   for (let page = 1; page <= 3; page++) {
     const res = await fetch(`${API}/users/${encodeURIComponent(username)}/events/public?per_page=100&page=${page}`, {
       headers: headers(),
-      next: { revalidate: REVALIDATE },
     });
     if (!res.ok) return any ? fillDays(counts, 91) : null;
     any = true;
@@ -91,7 +88,6 @@ async function fromEvents(username: string): Promise<ContributionDay[] | null> {
 async function latestPush(username: string): Promise<Telemetry["latest"]> {
   const res = await fetch(`${API}/users/${encodeURIComponent(username)}/repos?sort=pushed&direction=desc&per_page=1&type=owner`, {
     headers: headers(),
-    next: { revalidate: REVALIDATE },
   });
   if (!res.ok) return null;
   const repos = (await res.json()) as { name: string; html_url: string; pushed_at: string }[];

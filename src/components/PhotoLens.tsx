@@ -63,7 +63,7 @@ export function PhotoLens({ src, alt, sizes, priority = false, className }: Prop
     <figure
       ref={rootRef}
       data-active="false"
-      className={cx("viewfinder lens relative w-full overflow-hidden border border-line-strong bg-surface", className)}
+      className={cx("viewfinder lens relative w-full overflow-hidden border border-line-strong bg-white", className)}
       onPointerEnter={(e) => {
         if (e.pointerType === "touch") return;
         track(e);
@@ -92,7 +92,7 @@ export function PhotoLens({ src, alt, sizes, priority = false, className }: Prop
         sizes={sizes}
         priority={priority}
         draggable={false}
-        className="pointer-events-none select-none object-cover object-[50%_25%] grayscale contrast-125"
+        className="pointer-events-none select-none object-contain scale-[0.92] grayscale contrast-125"
       />
 
       {/* Color layer: same image and srcset (one download), revealed only inside the lens */}
@@ -104,7 +104,7 @@ export function PhotoLens({ src, alt, sizes, priority = false, className }: Prop
         sizes={sizes}
         loading="eager"
         draggable={false}
-        className="lens-color pointer-events-none select-none object-cover object-[50%_25%]"
+        className="lens-color pointer-events-none select-none object-contain scale-[0.92]"
       />
 
       {/* Lens outline: transform-only, composited */}

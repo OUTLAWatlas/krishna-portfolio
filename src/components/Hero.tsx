@@ -6,7 +6,7 @@ import { PhotoFrame } from "./PhotoFrame";
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="border-b border-line">
-      <div className={`${SHELL} hairline-grid grid-cols-1 lg:grid-cols-12`}>
+      <div className={`${SHELL} hero-grid hairline-grid grid-cols-1 lg:grid-cols-12`}>
         {/* Left: identity, bio, actions */}
         <div className="flex flex-col lg:col-span-7">
           <dl className="hairline-grid grid-cols-1 border-b border-line sm:grid-cols-2">
@@ -27,13 +27,13 @@ export function Hero() {
           <div className="flex flex-1 flex-col justify-between px-4 pb-10 pt-10 sm:px-6 md:pt-14 lg:pb-12 lg:pr-12">
             <div>
               <p className="mono-label mb-6">
-                <span className="text-cyan">//</span> {profile.role}
+                  <span className="mr-2 inline-block size-2 bg-cyan align-middle" aria-hidden="true" /> {profile.role}
               </p>
               <h1 id="hero-title">
-                <span className="block text-[clamp(3rem,7.4vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-ink">
+                <span className="block text-[clamp(3.5rem,9vw,7.5rem)] font-semibold leading-[0.84] tracking-[-0.075em] text-ink">
                   {hero.name}
                 </span>
-                <span className="mt-5 block max-w-[24ch] text-[clamp(1.375rem,2.6vw,2.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-slate">
+                <span className="mt-6 block max-w-[24ch] text-[clamp(1.5rem,3vw,2.5rem)] font-medium leading-[1.05] tracking-[-0.045em] text-slate">
                   {hero.headline}
                 </span>
               </h1>
@@ -55,12 +55,14 @@ export function Hero() {
 
         {/* Right: editorial photo with the mini-API docked underneath */}
         <div className="px-4 py-6 sm:px-6 lg:col-span-5 lg:py-6">
-          <PhotoFrame
-            priority
-            className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/10]"
-            sizes="(min-width: 1440px) 552px, (min-width: 1024px) 38vw, 100vw"
-          />
-          <ApiPlayground compact className="border-t-0" />
+          <div className="mx-auto w-full max-w-[400px]">
+            <PhotoFrame
+              priority
+              className="aspect-square"
+              sizes="(min-width: 1440px) 400px, (min-width: 1024px) 38vw, 100vw"
+            />
+            <ApiPlayground compact className="border-t-0" />
+          </div>
         </div>
       </div>
     </section>

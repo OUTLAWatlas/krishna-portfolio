@@ -110,11 +110,11 @@ export interface NavItem {
 /* REPLACE: personal handles and links                                 */
 /* ------------------------------------------------------------------ */
 
-const GITHUB_USERNAME = "REPLACE_GITHUB_USERNAME";
-const EMAIL = "REPLACE_EMAIL@example.com";
-const LINKEDIN_URL = "https://www.linkedin.com/in/REPLACE_LINKEDIN_SLUG";
+const GITHUB_USERNAME = "OUTLAWatlas";
+const EMAIL = "patil.krishna5410@example.com";
+const LINKEDIN_URL = "www.linkedin.com/in/krishna-patil-121394337G";
 const SHREE_LIVE_URL = "https://REPLACE-SHREE-CONSULTANCY-DOMAIN.example";
-const AWS_VERIFY_URL = "https://www.coursera.org/account/accomplishments/professional-cert/REPLACE_ID";
+const AWS_VERIFY_URL = "hhttps://www.coursera.org/account/accomplishments/specialization/0MMFS8RMKVKH";
 
 export const isPlaceholder = (value: string): boolean => value.includes("REPLACE");
 
