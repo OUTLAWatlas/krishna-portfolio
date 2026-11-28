@@ -112,7 +112,7 @@ export interface NavItem {
 
 const GITHUB_USERNAME = "OUTLAWatlas";
 const EMAIL = "patil.krishna5410@gmail.com";
-const LINKEDIN_URL = "www.linkedin.com/in/krishna-patil-121394337G";
+const LINKEDIN_URL = "https://www.linkedin.com/in/krishna-patil-121394337";
 const SHREE_LIVE_URL = "https://REPLACE-SHREE-CONSULTANCY-DOMAIN.example";
 const AWS_VERIFY_URL = "https://www.coursera.org/account/accomplishments/specialization/0MMFS8RMKVKH";
 
