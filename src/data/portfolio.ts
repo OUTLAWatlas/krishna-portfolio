@@ -228,7 +228,7 @@ export const projects: Project[] = [
     stack: ["Node.js", "TypeScript", "PostgreSQL", "Automated Scraping", "REST API"],
     links: [
       { kind: "deployment", label: "OPEN DEPLOYMENT", href: SHREE_LIVE_URL },
-      { kind: "source", label: "GITHUB", href: gh("shree-consultancy") },
+      { kind: "source", label: "GITHUB", href: gh("ShreeConsultancy") },
     ],
     flow: [
       { label: "TENDER SITES", detail: "gov + corporate" },
